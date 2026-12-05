@@ -1,1 +1,0 @@
-# bidm-superstore-project
