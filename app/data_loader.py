@@ -4,6 +4,7 @@ import streamlit as st
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 CLEANED_DATA_DIR = BASE_DIR / "data" / "cleaned"
+NOTEBOOKS_DIR = BASE_DIR / "notebooks"
 
 
 @st.cache_data(show_spinner=False)
@@ -52,8 +53,9 @@ def load_superstore_warehouse() -> pd.DataFrame:
 
 @st.cache_data(show_spinner=False)
 def load_optional_table(filename: str) -> pd.DataFrame | None:
-    """Safely load Data Mining output CSVs once uploaded by team members."""
+    """Safely load Data Mining output CSVs from notebooks/ or notebooks/."""
     candidate_paths = [
+        NOTEBOOKS_DIR / filename,
         CLEANED_DATA_DIR / filename,
         BASE_DIR / "data" / "mining" / filename,
         BASE_DIR / "data" / filename,
@@ -61,4 +63,11 @@ def load_optional_table(filename: str) -> pd.DataFrame | None:
     for path in candidate_paths:
         if path.exists():
             return pd.read_csv(path)
+
+    # Search any subfolder inside notebooks/ automatically
+    if NOTEBOOKS_DIR.exists():
+        matches = list(NOTEBOOKS_DIR.rglob(filename))
+        if matches:
+            return pd.read_csv(matches[0])
+
     return None
