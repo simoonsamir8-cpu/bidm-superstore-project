@@ -1,0 +1,8 @@
+type,group,customers,avg_probability,churn_rate
+segment,Consumer,407,0.5,0.45
+segment,Corporate,236,0.491,0.441
+segment,Home Office,147,0.52,0.476
+region,Central,190,0.474,0.421
+region,East,255,0.513,0.467
+region,South,105,0.509,0.457
+region,West,240,0.506,0.458
