@@ -546,14 +546,13 @@ c5.metric(
 
 st.write("")
 
-# --- 6 Modern Pill Tabs ---
-tab_overview, tab_olap, tab_segments, tab_basket, tab_churn, tab_raw = st.tabs(
+# --- 5 Live Analytical Pill Tabs ---
+tab_overview, tab_olap, tab_segments, tab_basket, tab_raw = st.tabs(
     [
         "📊 Overview",
         "🧊 OLAP Explorer",
         "👥 Customer Segments",
         "🛒 Basket Rules",
-        "⚠️ Churn Predictions",
         "📋 Raw Data Drill",
     ]
 )
@@ -667,26 +666,42 @@ with tab_olap:
 # 3. Customer Segments Tab (Data Mining Integration)
 with tab_segments:
     st.markdown("#### 👥 Customer Segmentation (RFM & K-Means Clustering)")
+    desc_df = load_optional_table("segment_descriptions.csv")
+    if desc_df is not None:
+        st.markdown("##### 📋 Segment Profiles")
+        render_glass_table(desc_df)
+
     seg_df = load_optional_table("customer_segments.csv")
     if seg_df is not None:
-        render_glass_table(seg_df)
-        if {"Cluster", "Monetary"}.issubset(seg_df.columns):
+        group_col = "label" if "label" in seg_df.columns else ("cluster" if "cluster" in seg_df.columns else None)
+        if group_col is not None:
+            counts_df = seg_df[group_col].value_counts().reset_index()
+            counts_df.columns = ["Segment", "Customers"]
             fig_seg = px.bar(
-                seg_df.groupby("Cluster", as_index=False)["Monetary"].mean(),
-                x="Cluster",
-                y="Monetary",
+                counts_df,
+                x="Segment",
+                y="Customers",
+                title="Customer Distribution Across Clusters (K=4)",
                 template="plotly_dark",
-                color_discrete_sequence=["#06B6D4"],
+                color="Segment",
+                color_discrete_sequence=["#38BDF8", "#818CF8", "#34D399", "#C084FC"],
             )
-            fig_seg.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+            fig_seg.update_layout(
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                showlegend=False,
+            )
             st.plotly_chart(fig_seg, use_container_width=True)
+
+        st.markdown("##### 🧾 Customer Cluster Assignments")
+        render_glass_table(seg_df)
     else:
         st.markdown(
             """
             <div class="glass-card">
                 <h4 style="margin:0 0 6px 0; color:#38BDF8;">⏳ Ready for Clustering Output</h4>
                 <p style="margin:0; color:#CBD5E1;">
-                    Drop <code>customer_segments.csv</code> into <code>data/cleaned/</code> to automatically render customer clusters, RFM distributions, and segment profiles here.
+                    Drop <code>customer_segments.csv</code> into <code>data/</code> to automatically render customer clusters and segment profiles here.
                 </p>
             </div>
             """,
@@ -696,45 +711,52 @@ with tab_segments:
 # 4. Basket Rules Tab (Data Mining Integration)
 with tab_basket:
     st.markdown("#### 🛒 Market Basket Association Rules (Apriori / FP-Growth)")
-    rules_df = load_optional_table("basket_rules.csv")
+    rules_df = load_optional_table("rules.csv")
     if rules_df is not None:
+        if {"antecedents", "consequents", "lift"}.issubset(rules_df.columns):
+            top_rules = rules_df.sort_values("lift", ascending=False).head(10).copy()
+            top_rules["Bundle"] = (
+                top_rules["antecedents"].astype(str) + " → " + top_rules["consequents"].astype(str)
+            )
+            fig_rules = px.bar(
+                top_rules.iloc[::-1],
+                x="lift",
+                y="Bundle",
+                orientation="h",
+                title="Top 10 Product Bundles by Lift",
+                template="plotly_dark",
+                color="confidence" if "confidence" in top_rules.columns else None,
+                color_continuous_scale="Tealgrn",
+            )
+            fig_rules.update_layout(
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                yaxis_title="",
+                xaxis_title="Lift",
+            )
+            st.plotly_chart(fig_rules, use_container_width=True)
+
+        st.markdown("##### 📑 Discovered Association Rules")
         render_glass_table(rules_df)
+
+        decisions_df = load_optional_table("top_rules_decisions.csv")
+        if decisions_df is not None:
+            st.markdown("##### 💡 Business Bundle Recommendations")
+            render_glass_table(decisions_df)
     else:
         st.markdown(
             """
             <div class="glass-card">
                 <h4 style="margin:0 0 6px 0; color:#818CF8;">⏳ Ready for Association Rules</h4>
                 <p style="margin:0; color:#CBD5E1;">
-                    Drop <code>basket_rules.csv</code> into <code>data/cleaned/</code> to display Support, Confidence, and Lift product bundles here.
+                    Drop <code>rules.csv</code> into <code>notebooks/</code> to display Support, Confidence, and Lift product bundles here.
                 </p>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-# 5. Churn Predictions Tab (Data Mining Integration)
-with tab_churn:
-    st.markdown("#### ⚠️ Customer Churn Risk & Model Evaluation")
-    churn_df = load_optional_table("customer_churn_risk.csv")
-    if churn_df is not None:
-        if "risk_level" in churn_df.columns:
-            high_risk_pct = (churn_df["risk_level"].str.lower() == "high").mean() * 100.0
-            st.metric("High-Risk Customers (%)", f"{high_risk_pct:.1f}%")
-        render_glass_table(churn_df)
-    else:
-        st.markdown(
-            """
-            <div class="glass-card">
-                <h4 style="margin:0 0 6px 0; color:#34D399;">⏳ Ready for Churn Predictions</h4>
-                <p style="margin:0; color:#CBD5E1;">
-                    Drop <code>customer_churn_risk.csv</code> into <code>data/cleaned/</code> to surface high-risk retention alerts and model evaluation scores here.
-                </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-# 6. Raw Data Drill Tab
+# 5. Raw Data Drill Tab
 with tab_raw:
     st.markdown("#### 📋 Granular Transaction Explorer")
     default_cols = [
