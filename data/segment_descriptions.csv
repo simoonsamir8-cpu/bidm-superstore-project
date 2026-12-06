@@ -1,0 +1,5 @@
+﻿label,customers,pct_customers,pct_revenue,avg_recency_days,avg_orders,avg_monetary,profit_margin_pct,avg_discount_pct,description,suggested_action
+Champions,262,33.0,48.5,54,8.9,4249,11.8,16.1,"Best customers: bought recently, order often and spend the most. Largest share of revenue.",Loyalty program and cross-sell offers
+High-Value Dormant,228,28.8,31.0,166,5.5,3126,21.0,8.5,High-value customers who stopped buying recently. Best profit margin and low discount use.,Reactivation campaign without deep discounts
+Loss-Making (Discount-Heavy),162,20.4,15.6,191,5.4,2209,-1.1,24.1,"Rely on steep discounts, so the segment loses money despite a meaningful share of revenue.",Set a discount cap and clear promotion rules
+Lapsed / Low Value,141,17.8,4.9,243,3.8,804,7.9,17.3,"Weakest segment: longest time since last order, fewest orders and lowest spend.","Low-cost email only, no big investment"
