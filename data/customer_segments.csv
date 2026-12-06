@@ -1,0 +1,794 @@
+customer_id,cluster,label
+AA-10315,1,High-Value Dormant
+AA-10375,0,Champions
+AA-10480,1,High-Value Dormant
+AA-10645,1,High-Value Dormant
+AB-10015,1,High-Value Dormant
+AB-10060,0,Champions
+AB-10105,0,Champions
+AB-10150,1,High-Value Dormant
+AB-10165,0,Champions
+AB-10255,1,High-Value Dormant
+AB-10600,2,Loss-Making (Discount-Heavy)
+AC-10420,3,Lapsed / Low Value
+AC-10450,0,Champions
+AC-10615,0,Champions
+AC-10660,2,Loss-Making (Discount-Heavy)
+AD-10180,0,Champions
+AF-10870,0,Champions
+AF-10885,2,Loss-Making (Discount-Heavy)
+AG-10270,1,High-Value Dormant
+AG-10300,3,Lapsed / Low Value
+AG-10330,2,Loss-Making (Discount-Heavy)
+AG-10390,3,Lapsed / Low Value
+AG-10495,0,Champions
+AG-10525,2,Loss-Making (Discount-Heavy)
+AG-10675,1,High-Value Dormant
+AG-10765,3,Lapsed / Low Value
+AG-10900,0,Champions
+AH-10030,0,Champions
+AH-10075,0,Champions
+AH-10120,2,Loss-Making (Discount-Heavy)
+AH-10195,3,Lapsed / Low Value
+AH-10210,0,Champions
+AH-10465,1,High-Value Dormant
+AH-10585,1,High-Value Dormant
+AH-10690,0,Champions
+AI-10855,0,Champions
+AJ-10780,1,High-Value Dormant
+AJ-10795,1,High-Value Dormant
+AJ-10945,1,High-Value Dormant
+AJ-10960,3,Lapsed / Low Value
+AM-10360,1,High-Value Dormant
+AM-10705,1,High-Value Dormant
+AO-10810,3,Lapsed / Low Value
+AP-10720,0,Champions
+AP-10915,0,Champions
+AR-10345,2,Loss-Making (Discount-Heavy)
+AR-10405,1,High-Value Dormant
+AR-10510,3,Lapsed / Low Value
+AR-10540,0,Champions
+AR-10570,3,Lapsed / Low Value
+AR-10825,0,Champions
+AS-10045,2,Loss-Making (Discount-Heavy)
+AS-10090,0,Champions
+AS-10135,3,Lapsed / Low Value
+AS-10225,1,High-Value Dormant
+AS-10240,3,Lapsed / Low Value
+AS-10285,0,Champions
+AS-10630,2,Loss-Making (Discount-Heavy)
+AT-10435,2,Loss-Making (Discount-Heavy)
+AT-10735,0,Champions
+AW-10840,2,Loss-Making (Discount-Heavy)
+AW-10930,2,Loss-Making (Discount-Heavy)
+AY-10555,1,High-Value Dormant
+AZ-10750,1,High-Value Dormant
+BB-10990,3,Lapsed / Low Value
+BB-11545,0,Champions
+BC-11125,1,High-Value Dormant
+BD-11320,0,Champions
+BD-11500,0,Champions
+BD-11560,3,Lapsed / Low Value
+BD-11605,1,High-Value Dormant
+BD-11620,2,Loss-Making (Discount-Heavy)
+BD-11635,1,High-Value Dormant
+BD-11725,1,High-Value Dormant
+BD-11770,1,High-Value Dormant
+BE-11335,1,High-Value Dormant
+BE-11410,3,Lapsed / Low Value
+BE-11455,1,High-Value Dormant
+BF-10975,3,Lapsed / Low Value
+BF-11005,2,Loss-Making (Discount-Heavy)
+BF-11020,2,Loss-Making (Discount-Heavy)
+BF-11080,3,Lapsed / Low Value
+BF-11170,0,Champions
+BF-11215,1,High-Value Dormant
+BF-11275,2,Loss-Making (Discount-Heavy)
+BG-11035,0,Champions
+BG-11695,1,High-Value Dormant
+BG-11740,1,High-Value Dormant
+BH-11710,0,Champions
+BK-11260,2,Loss-Making (Discount-Heavy)
+BM-11140,1,High-Value Dormant
+BM-11575,2,Loss-Making (Discount-Heavy)
+BM-11650,0,Champions
+BM-11785,2,Loss-Making (Discount-Heavy)
+BN-11470,3,Lapsed / Low Value
+BN-11515,1,High-Value Dormant
+BO-11350,2,Loss-Making (Discount-Heavy)
+BO-11425,3,Lapsed / Low Value
+BP-11050,3,Lapsed / Low Value
+BP-11095,0,Champions
+BP-11155,1,High-Value Dormant
+BP-11185,0,Champions
+BP-11230,1,High-Value Dormant
+BP-11290,0,Champions
+BS-11365,1,High-Value Dormant
+BS-11380,2,Loss-Making (Discount-Heavy)
+BS-11590,2,Loss-Making (Discount-Heavy)
+BS-11665,2,Loss-Making (Discount-Heavy)
+BS-11755,0,Champions
+BS-11800,3,Lapsed / Low Value
+BT-11305,1,High-Value Dormant
+BT-11395,1,High-Value Dormant
+BT-11440,3,Lapsed / Low Value
+BT-11485,3,Lapsed / Low Value
+BT-11530,1,High-Value Dormant
+BT-11680,0,Champions
+BV-11245,1,High-Value Dormant
+BW-11065,3,Lapsed / Low Value
+BW-11110,0,Champions
+BW-11200,1,High-Value Dormant
+CA-11965,1,High-Value Dormant
+CA-12055,2,Loss-Making (Discount-Heavy)
+CA-12265,0,Champions
+CA-12310,1,High-Value Dormant
+CA-12775,2,Loss-Making (Discount-Heavy)
+CB-12025,0,Champions
+CB-12415,2,Loss-Making (Discount-Heavy)
+CB-12535,1,High-Value Dormant
+CC-12100,2,Loss-Making (Discount-Heavy)
+CC-12145,1,High-Value Dormant
+CC-12220,0,Champions
+CC-12370,2,Loss-Making (Discount-Heavy)
+CC-12430,0,Champions
+CC-12475,0,Champions
+CC-12550,3,Lapsed / Low Value
+CC-12610,2,Loss-Making (Discount-Heavy)
+CC-12670,0,Champions
+CC-12685,3,Lapsed / Low Value
+CD-11920,1,High-Value Dormant
+CD-11980,2,Loss-Making (Discount-Heavy)
+CD-12280,1,High-Value Dormant
+CD-12790,1,High-Value Dormant
+CG-12040,3,Lapsed / Low Value
+CG-12520,3,Lapsed / Low Value
+CH-12070,3,Lapsed / Low Value
+CJ-11875,3,Lapsed / Low Value
+CJ-12010,0,Champions
+CK-12205,0,Champions
+CK-12325,2,Loss-Making (Discount-Heavy)
+CK-12595,0,Champions
+CK-12760,0,Champions
+CL-11890,1,High-Value Dormant
+CL-12565,0,Champions
+CL-12700,2,Loss-Making (Discount-Heavy)
+CM-11815,1,High-Value Dormant
+CM-11935,2,Loss-Making (Discount-Heavy)
+CM-12115,1,High-Value Dormant
+CM-12160,2,Loss-Making (Discount-Heavy)
+CM-12190,1,High-Value Dormant
+CM-12235,1,High-Value Dormant
+CM-12385,1,High-Value Dormant
+CM-12445,3,Lapsed / Low Value
+CM-12655,1,High-Value Dormant
+CM-12715,2,Loss-Making (Discount-Heavy)
+CP-12085,0,Champions
+CP-12340,0,Champions
+CR-12580,1,High-Value Dormant
+CR-12625,3,Lapsed / Low Value
+CR-12730,3,Lapsed / Low Value
+CR-12820,1,High-Value Dormant
+CS-11845,2,Loss-Making (Discount-Heavy)
+CS-11860,3,Lapsed / Low Value
+CS-11950,0,Champions
+CS-12130,1,High-Value Dormant
+CS-12175,3,Lapsed / Low Value
+CS-12250,0,Champions
+CS-12355,0,Champions
+CS-12400,0,Champions
+CS-12460,1,High-Value Dormant
+CS-12490,2,Loss-Making (Discount-Heavy)
+CS-12505,0,Champions
+CT-11995,0,Champions
+CV-12295,1,High-Value Dormant
+CV-12805,0,Champions
+CW-11905,3,Lapsed / Low Value
+CY-12745,0,Champions
+Co-12640,2,Loss-Making (Discount-Heavy)
+DA-13450,3,Lapsed / Low Value
+DB-12910,0,Champions
+DB-12970,1,High-Value Dormant
+DB-13060,0,Champions
+DB-13120,0,Champions
+DB-13210,0,Champions
+DB-13270,0,Champions
+DB-13360,1,High-Value Dormant
+DB-13405,1,High-Value Dormant
+DB-13555,1,High-Value Dormant
+DB-13615,0,Champions
+DB-13660,0,Champions
+DC-12850,0,Champions
+DC-13285,1,High-Value Dormant
+DD-13570,3,Lapsed / Low Value
+DE-13255,1,High-Value Dormant
+DF-13135,2,Loss-Making (Discount-Heavy)
+DG-13300,1,High-Value Dormant
+DH-13075,1,High-Value Dormant
+DH-13675,1,High-Value Dormant
+DJ-13420,1,High-Value Dormant
+DJ-13510,1,High-Value Dormant
+DJ-13630,1,High-Value Dormant
+DK-12835,0,Champions
+DK-12895,1,High-Value Dormant
+DK-12985,3,Lapsed / Low Value
+DK-13090,0,Champions
+DK-13150,3,Lapsed / Low Value
+DK-13225,0,Champions
+DK-13375,0,Champions
+DL-12865,0,Champions
+DL-12925,1,High-Value Dormant
+DL-13315,0,Champions
+DL-13330,1,High-Value Dormant
+DL-13495,1,High-Value Dormant
+DM-12955,3,Lapsed / Low Value
+DM-13015,0,Champions
+DM-13345,0,Champions
+DM-13525,2,Loss-Making (Discount-Heavy)
+DN-13690,1,High-Value Dormant
+DO-13435,0,Champions
+DO-13645,1,High-Value Dormant
+DP-13000,2,Loss-Making (Discount-Heavy)
+DP-13105,0,Champions
+DP-13165,2,Loss-Making (Discount-Heavy)
+DP-13390,0,Champions
+DR-12880,0,Champions
+DR-12940,0,Champions
+DS-13030,1,High-Value Dormant
+DS-13180,0,Champions
+DV-13045,2,Loss-Making (Discount-Heavy)
+DV-13465,1,High-Value Dormant
+DW-13195,2,Loss-Making (Discount-Heavy)
+DW-13480,1,High-Value Dormant
+DW-13540,3,Lapsed / Low Value
+DW-13585,2,Loss-Making (Discount-Heavy)
+Dl-13600,3,Lapsed / Low Value
+Dp-13240,0,Champions
+EA-14035,0,Champions
+EB-13705,0,Champions
+EB-13750,0,Champions
+EB-13840,1,High-Value Dormant
+EB-13870,0,Champions
+EB-13930,2,Loss-Making (Discount-Heavy)
+EB-13975,3,Lapsed / Low Value
+EB-14110,2,Loss-Making (Discount-Heavy)
+EB-14170,3,Lapsed / Low Value
+EC-14050,1,High-Value Dormant
+ED-13885,2,Loss-Making (Discount-Heavy)
+EG-13900,2,Loss-Making (Discount-Heavy)
+EH-13765,0,Champions
+EH-13945,2,Loss-Making (Discount-Heavy)
+EH-13990,1,High-Value Dormant
+EH-14005,0,Champions
+EH-14125,0,Champions
+EH-14185,3,Lapsed / Low Value
+EJ-13720,2,Loss-Making (Discount-Heavy)
+EJ-14155,1,High-Value Dormant
+EK-13795,1,High-Value Dormant
+EL-13735,3,Lapsed / Low Value
+EM-13810,1,High-Value Dormant
+EM-13825,1,High-Value Dormant
+EM-13960,3,Lapsed / Low Value
+EM-14065,2,Loss-Making (Discount-Heavy)
+EM-14095,3,Lapsed / Low Value
+EM-14140,1,High-Value Dormant
+EM-14200,1,High-Value Dormant
+EN-13780,1,High-Value Dormant
+EP-13915,0,Champions
+ER-13855,3,Lapsed / Low Value
+ES-14020,1,High-Value Dormant
+ES-14080,0,Champions
+FA-14230,2,Loss-Making (Discount-Heavy)
+FC-14245,1,High-Value Dormant
+FC-14335,1,High-Value Dormant
+FG-14260,3,Lapsed / Low Value
+FH-14275,0,Champions
+FH-14350,1,High-Value Dormant
+FH-14365,0,Champions
+FM-14215,0,Champions
+FM-14290,0,Champions
+FM-14380,0,Champions
+FO-14305,0,Champions
+FP-14320,0,Champions
+FW-14395,3,Lapsed / Low Value
+GA-14515,1,High-Value Dormant
+GA-14725,0,Champions
+GB-14530,0,Champions
+GB-14575,1,High-Value Dormant
+GD-14590,3,Lapsed / Low Value
+GG-14650,0,Champions
+GH-14410,0,Champions
+GH-14425,2,Loss-Making (Discount-Heavy)
+GH-14485,3,Lapsed / Low Value
+GH-14665,3,Lapsed / Low Value
+GK-14620,0,Champions
+GM-14440,1,High-Value Dormant
+GM-14455,0,Champions
+GM-14500,0,Champions
+GM-14680,1,High-Value Dormant
+GM-14695,1,High-Value Dormant
+GP-14740,3,Lapsed / Low Value
+GR-14560,3,Lapsed / Low Value
+GT-14635,2,Loss-Making (Discount-Heavy)
+GT-14710,0,Champions
+GT-14755,3,Lapsed / Low Value
+GW-14605,0,Champions
+GZ-14470,0,Champions
+GZ-14545,1,High-Value Dormant
+HA-14905,2,Loss-Making (Discount-Heavy)
+HA-14920,0,Champions
+HD-14785,3,Lapsed / Low Value
+HE-14800,1,High-Value Dormant
+HF-14995,0,Champions
+HG-14845,3,Lapsed / Low Value
+HG-14965,0,Champions
+HG-15025,0,Champions
+HH-15010,3,Lapsed / Low Value
+HJ-14875,3,Lapsed / Low Value
+HK-14890,0,Champions
+HL-15040,1,High-Value Dormant
+HM-14860,0,Champions
+HM-14980,2,Loss-Making (Discount-Heavy)
+HP-14815,2,Loss-Making (Discount-Heavy)
+HR-14770,1,High-Value Dormant
+HR-14830,1,High-Value Dormant
+HW-14935,1,High-Value Dormant
+HZ-14950,2,Loss-Making (Discount-Heavy)
+IG-15085,3,Lapsed / Low Value
+IL-15100,1,High-Value Dormant
+IM-15055,1,High-Value Dormant
+IM-15070,1,High-Value Dormant
+JA-15970,0,Champions
+JB-15400,0,Champions
+JB-15925,2,Loss-Making (Discount-Heavy)
+JB-16000,3,Lapsed / Low Value
+JB-16045,0,Champions
+JC-15340,3,Lapsed / Low Value
+JC-15385,1,High-Value Dormant
+JC-15775,0,Champions
+JC-16105,1,High-Value Dormant
+JD-15790,2,Loss-Making (Discount-Heavy)
+JD-15895,0,Champions
+JD-16015,3,Lapsed / Low Value
+JD-16060,3,Lapsed / Low Value
+JD-16150,0,Champions
+JE-15475,2,Loss-Making (Discount-Heavy)
+JE-15610,0,Champions
+JE-15715,0,Champions
+JE-15745,0,Champions
+JE-16165,1,High-Value Dormant
+JF-15190,1,High-Value Dormant
+JF-15295,1,High-Value Dormant
+JF-15355,1,High-Value Dormant
+JF-15415,0,Champions
+JF-15490,0,Champions
+JF-15565,0,Champions
+JG-15115,2,Loss-Making (Discount-Heavy)
+JG-15160,0,Champions
+JG-15310,0,Champions
+JG-15805,3,Lapsed / Low Value
+JH-15430,2,Loss-Making (Discount-Heavy)
+JH-15820,2,Loss-Making (Discount-Heavy)
+JH-15910,1,High-Value Dormant
+JH-15985,1,High-Value Dormant
+JH-16180,2,Loss-Making (Discount-Heavy)
+JJ-15445,3,Lapsed / Low Value
+JJ-15760,3,Lapsed / Low Value
+JK-15205,1,High-Value Dormant
+JK-15325,3,Lapsed / Low Value
+JK-15370,0,Champions
+JK-15625,1,High-Value Dormant
+JK-15640,0,Champions
+JK-15730,0,Champions
+JK-16090,2,Loss-Making (Discount-Heavy)
+JK-16120,0,Champions
+JL-15130,2,Loss-Making (Discount-Heavy)
+JL-15175,2,Loss-Making (Discount-Heavy)
+JL-15235,2,Loss-Making (Discount-Heavy)
+JL-15505,1,High-Value Dormant
+JL-15835,0,Champions
+JL-15850,2,Loss-Making (Discount-Heavy)
+JM-15250,2,Loss-Making (Discount-Heavy)
+JM-15265,1,High-Value Dormant
+JM-15535,1,High-Value Dormant
+JM-15580,3,Lapsed / Low Value
+JM-15655,2,Loss-Making (Discount-Heavy)
+JM-15865,0,Champions
+JM-16195,0,Champions
+JO-15145,0,Champions
+JO-15280,2,Loss-Making (Discount-Heavy)
+JO-15550,3,Lapsed / Low Value
+JP-15460,0,Champions
+JP-15520,0,Champions
+JP-16135,0,Champions
+JR-15670,3,Lapsed / Low Value
+JR-15700,3,Lapsed / Low Value
+JR-16210,2,Loss-Making (Discount-Heavy)
+JS-15595,2,Loss-Making (Discount-Heavy)
+JS-15685,2,Loss-Making (Discount-Heavy)
+JS-15880,1,High-Value Dormant
+JS-15940,3,Lapsed / Low Value
+JS-16030,0,Champions
+JW-15220,1,High-Value Dormant
+JW-15955,0,Champions
+JW-16075,3,Lapsed / Low Value
+KA-16525,1,High-Value Dormant
+KB-16240,0,Champions
+KB-16315,2,Loss-Making (Discount-Heavy)
+KB-16405,1,High-Value Dormant
+KB-16585,0,Champions
+KB-16600,0,Champions
+KC-16255,1,High-Value Dormant
+KC-16540,2,Loss-Making (Discount-Heavy)
+KC-16675,3,Lapsed / Low Value
+KD-16270,2,Loss-Making (Discount-Heavy)
+KD-16345,1,High-Value Dormant
+KD-16495,0,Champions
+KD-16615,3,Lapsed / Low Value
+KE-16420,0,Champions
+KF-16285,1,High-Value Dormant
+KH-16330,0,Champions
+KH-16360,0,Champions
+KH-16510,0,Champions
+KH-16630,0,Champions
+KH-16690,0,Champions
+KL-16555,0,Champions
+KL-16645,0,Champions
+KM-16225,1,High-Value Dormant
+KM-16375,0,Champions
+KM-16660,1,High-Value Dormant
+KM-16720,0,Champions
+KN-16390,0,Champions
+KN-16450,2,Loss-Making (Discount-Heavy)
+KN-16705,1,High-Value Dormant
+KS-16300,3,Lapsed / Low Value
+KT-16465,2,Loss-Making (Discount-Heavy)
+KT-16480,0,Champions
+KW-16435,1,High-Value Dormant
+KW-16570,1,High-Value Dormant
+LA-16780,0,Champions
+LB-16735,3,Lapsed / Low Value
+LB-16795,2,Loss-Making (Discount-Heavy)
+LC-16870,0,Champions
+LC-16885,0,Champions
+LC-16930,0,Champions
+LC-16960,3,Lapsed / Low Value
+LC-17050,2,Loss-Making (Discount-Heavy)
+LC-17140,0,Champions
+LD-16855,3,Lapsed / Low Value
+LD-17005,1,High-Value Dormant
+LE-16810,2,Loss-Making (Discount-Heavy)
+LF-17185,2,Loss-Making (Discount-Heavy)
+LH-16750,3,Lapsed / Low Value
+LH-16900,0,Champions
+LH-17020,2,Loss-Making (Discount-Heavy)
+LH-17155,1,High-Value Dormant
+LL-16840,1,High-Value Dormant
+LM-17065,1,High-Value Dormant
+LO-17170,2,Loss-Making (Discount-Heavy)
+LP-17080,3,Lapsed / Low Value
+LP-17095,0,Champions
+LR-16915,0,Champions
+LR-17035,2,Loss-Making (Discount-Heavy)
+LS-16945,2,Loss-Making (Discount-Heavy)
+LS-16975,0,Champions
+LS-17200,3,Lapsed / Low Value
+LS-17230,3,Lapsed / Low Value
+LS-17245,1,High-Value Dormant
+LT-16765,3,Lapsed / Low Value
+LT-17110,0,Champions
+LW-16825,2,Loss-Making (Discount-Heavy)
+LW-16990,1,High-Value Dormant
+LW-17125,1,High-Value Dormant
+LW-17215,0,Champions
+MA-17560,0,Champions
+MA-17995,1,High-Value Dormant
+MB-17305,0,Champions
+MB-18085,2,Loss-Making (Discount-Heavy)
+MC-17275,0,Champions
+MC-17425,1,High-Value Dormant
+MC-17575,2,Loss-Making (Discount-Heavy)
+MC-17590,2,Loss-Making (Discount-Heavy)
+MC-17605,2,Loss-Making (Discount-Heavy)
+MC-17635,3,Lapsed / Low Value
+MC-17845,0,Champions
+MC-18100,0,Champions
+MC-18130,1,High-Value Dormant
+MD-17350,2,Loss-Making (Discount-Heavy)
+MD-17860,3,Lapsed / Low Value
+ME-17320,0,Champions
+ME-17725,0,Champions
+ME-18010,3,Lapsed / Low Value
+MF-17665,3,Lapsed / Low Value
+MF-18250,1,High-Value Dormant
+MG-17650,0,Champions
+MG-17680,2,Loss-Making (Discount-Heavy)
+MG-17695,3,Lapsed / Low Value
+MG-17875,3,Lapsed / Low Value
+MG-17890,1,High-Value Dormant
+MG-18145,2,Loss-Making (Discount-Heavy)
+MG-18205,3,Lapsed / Low Value
+MH-17290,2,Loss-Making (Discount-Heavy)
+MH-17440,3,Lapsed / Low Value
+MH-17455,0,Champions
+MH-17620,2,Loss-Making (Discount-Heavy)
+MH-17785,1,High-Value Dormant
+MH-18025,3,Lapsed / Low Value
+MH-18115,0,Champions
+MJ-17740,0,Champions
+MK-17905,2,Loss-Making (Discount-Heavy)
+MK-18160,3,Lapsed / Low Value
+ML-17395,0,Champions
+ML-17410,1,High-Value Dormant
+ML-17755,0,Champions
+ML-18040,2,Loss-Making (Discount-Heavy)
+ML-18265,3,Lapsed / Low Value
+MM-17260,3,Lapsed / Low Value
+MM-17920,0,Champions
+MM-18055,0,Champions
+MM-18280,0,Champions
+MN-17935,2,Loss-Making (Discount-Heavy)
+MO-17500,2,Loss-Making (Discount-Heavy)
+MO-17800,0,Champions
+MO-17950,3,Lapsed / Low Value
+MP-17470,1,High-Value Dormant
+MP-17965,0,Champions
+MP-18175,0,Champions
+MR-17545,2,Loss-Making (Discount-Heavy)
+MS-17365,0,Champions
+MS-17530,2,Loss-Making (Discount-Heavy)
+MS-17710,2,Loss-Making (Discount-Heavy)
+MS-17770,0,Champions
+MS-17830,2,Loss-Making (Discount-Heavy)
+MS-17980,2,Loss-Making (Discount-Heavy)
+MT-17815,1,High-Value Dormant
+MT-18070,2,Loss-Making (Discount-Heavy)
+MV-17485,0,Champions
+MV-18190,0,Champions
+MW-18220,0,Champions
+MW-18235,1,High-Value Dormant
+MY-17380,2,Loss-Making (Discount-Heavy)
+MY-18295,0,Champions
+MZ-17335,1,High-Value Dormant
+MZ-17515,2,Loss-Making (Discount-Heavy)
+NB-18580,3,Lapsed / Low Value
+NB-18655,0,Champions
+NC-18340,1,High-Value Dormant
+NC-18415,2,Loss-Making (Discount-Heavy)
+NC-18535,0,Champions
+NC-18625,2,Loss-Making (Discount-Heavy)
+ND-18370,0,Champions
+ND-18460,1,High-Value Dormant
+NF-18385,0,Champions
+NF-18475,3,Lapsed / Low Value
+NF-18595,3,Lapsed / Low Value
+NG-18355,1,High-Value Dormant
+NG-18430,3,Lapsed / Low Value
+NH-18610,1,High-Value Dormant
+NK-18490,3,Lapsed / Low Value
+NL-18310,1,High-Value Dormant
+NM-18445,1,High-Value Dormant
+NM-18520,2,Loss-Making (Discount-Heavy)
+NP-18325,1,High-Value Dormant
+NP-18670,1,High-Value Dormant
+NP-18685,2,Loss-Making (Discount-Heavy)
+NP-18700,0,Champions
+NR-18550,2,Loss-Making (Discount-Heavy)
+NS-18505,2,Loss-Making (Discount-Heavy)
+NS-18640,0,Champions
+NW-18400,2,Loss-Making (Discount-Heavy)
+NZ-18565,0,Champions
+ON-18715,2,Loss-Making (Discount-Heavy)
+OT-18730,3,Lapsed / Low Value
+PA-19060,3,Lapsed / Low Value
+PB-18805,1,High-Value Dormant
+PB-19105,3,Lapsed / Low Value
+PB-19150,1,High-Value Dormant
+PB-19210,3,Lapsed / Low Value
+PC-18745,3,Lapsed / Low Value
+PC-19000,3,Lapsed / Low Value
+PF-19120,1,High-Value Dormant
+PF-19165,1,High-Value Dormant
+PF-19225,1,High-Value Dormant
+PG-18820,0,Champions
+PG-18895,0,Champions
+PH-18790,3,Lapsed / Low Value
+PJ-18835,1,High-Value Dormant
+PJ-19015,1,High-Value Dormant
+PK-18910,3,Lapsed / Low Value
+PK-19075,0,Champions
+PL-18925,2,Loss-Making (Discount-Heavy)
+PM-18940,3,Lapsed / Low Value
+PM-19135,1,High-Value Dormant
+PN-18775,0,Champions
+PO-18850,0,Champions
+PO-18865,0,Champions
+PO-19180,0,Champions
+PO-19195,2,Loss-Making (Discount-Heavy)
+PP-18955,0,Champions
+PR-18880,1,High-Value Dormant
+PS-18760,2,Loss-Making (Discount-Heavy)
+PS-18970,1,High-Value Dormant
+PS-19045,1,High-Value Dormant
+PT-19090,3,Lapsed / Low Value
+PV-18985,1,High-Value Dormant
+PW-19030,0,Champions
+PW-19240,1,High-Value Dormant
+QJ-19255,0,Champions
+RA-19285,0,Champions
+RA-19885,1,High-Value Dormant
+RA-19915,0,Champions
+RA-19945,2,Loss-Making (Discount-Heavy)
+RB-19330,2,Loss-Making (Discount-Heavy)
+RB-19360,1,High-Value Dormant
+RB-19435,0,Champions
+RB-19465,0,Champions
+RB-19570,2,Loss-Making (Discount-Heavy)
+RB-19645,2,Loss-Making (Discount-Heavy)
+RB-19705,1,High-Value Dormant
+RB-19795,0,Champions
+RC-19825,1,High-Value Dormant
+RC-19960,2,Loss-Making (Discount-Heavy)
+RD-19480,0,Champions
+RD-19585,1,High-Value Dormant
+RD-19660,1,High-Value Dormant
+RD-19720,0,Champions
+RD-19810,0,Champions
+RD-19900,1,High-Value Dormant
+RD-19930,2,Loss-Making (Discount-Heavy)
+RE-19405,3,Lapsed / Low Value
+RE-19450,1,High-Value Dormant
+RF-19345,1,High-Value Dormant
+RF-19735,1,High-Value Dormant
+RF-19840,0,Champions
+RH-19495,1,High-Value Dormant
+RH-19510,1,High-Value Dormant
+RH-19555,3,Lapsed / Low Value
+RH-19600,1,High-Value Dormant
+RK-19300,1,High-Value Dormant
+RL-19615,0,Champions
+RM-19375,1,High-Value Dormant
+RM-19675,1,High-Value Dormant
+RM-19750,3,Lapsed / Low Value
+RO-19780,2,Loss-Making (Discount-Heavy)
+RP-19270,2,Loss-Making (Discount-Heavy)
+RP-19390,0,Champions
+RP-19855,0,Champions
+RR-19315,3,Lapsed / Low Value
+RR-19525,1,High-Value Dormant
+RS-19420,1,High-Value Dormant
+RS-19765,0,Champions
+RS-19870,3,Lapsed / Low Value
+RW-19540,1,High-Value Dormant
+RW-19630,0,Champions
+RW-19690,1,High-Value Dormant
+SA-20830,0,Champions
+SB-20170,3,Lapsed / Low Value
+SB-20185,1,High-Value Dormant
+SB-20290,0,Champions
+SC-20020,2,Loss-Making (Discount-Heavy)
+SC-20050,0,Champions
+SC-20095,1,High-Value Dormant
+SC-20230,1,High-Value Dormant
+SC-20260,2,Loss-Making (Discount-Heavy)
+SC-20305,0,Champions
+SC-20380,0,Champions
+SC-20440,2,Loss-Making (Discount-Heavy)
+SC-20575,3,Lapsed / Low Value
+SC-20680,1,High-Value Dormant
+SC-20695,0,Champions
+SC-20725,0,Champions
+SC-20770,2,Loss-Making (Discount-Heavy)
+SC-20800,3,Lapsed / Low Value
+SC-20845,3,Lapsed / Low Value
+SD-20485,0,Champions
+SE-20110,0,Champions
+SF-20065,3,Lapsed / Low Value
+SF-20200,0,Champions
+SF-20965,0,Champions
+SG-20080,1,High-Value Dormant
+SG-20470,1,High-Value Dormant
+SG-20605,1,High-Value Dormant
+SG-20890,3,Lapsed / Low Value
+SH-19975,0,Champions
+SH-20395,0,Champions
+SH-20635,3,Lapsed / Low Value
+SJ-20125,0,Champions
+SJ-20215,2,Loss-Making (Discount-Heavy)
+SJ-20500,1,High-Value Dormant
+SK-19990,3,Lapsed / Low Value
+SL-20155,0,Champions
+SM-20005,3,Lapsed / Low Value
+SM-20320,2,Loss-Making (Discount-Heavy)
+SM-20905,2,Loss-Making (Discount-Heavy)
+SM-20950,0,Champions
+SN-20560,3,Lapsed / Low Value
+SN-20710,1,High-Value Dormant
+SO-20335,1,High-Value Dormant
+SP-20545,2,Loss-Making (Discount-Heavy)
+SP-20620,0,Champions
+SP-20650,1,High-Value Dormant
+SP-20860,0,Champions
+SP-20920,2,Loss-Making (Discount-Heavy)
+SR-20425,2,Loss-Making (Discount-Heavy)
+SR-20740,1,High-Value Dormant
+SS-20140,0,Champions
+SS-20410,2,Loss-Making (Discount-Heavy)
+SS-20515,1,High-Value Dormant
+SS-20590,3,Lapsed / Low Value
+SS-20875,2,Loss-Making (Discount-Heavy)
+ST-20530,2,Loss-Making (Discount-Heavy)
+SU-20665,0,Champions
+SV-20365,0,Champions
+SV-20785,0,Champions
+SV-20815,2,Loss-Making (Discount-Heavy)
+SV-20935,0,Champions
+SW-20245,2,Loss-Making (Discount-Heavy)
+SW-20275,1,High-Value Dormant
+SW-20350,3,Lapsed / Low Value
+SW-20455,1,High-Value Dormant
+SW-20755,1,High-Value Dormant
+SZ-20035,0,Champions
+TA-21385,1,High-Value Dormant
+TB-21055,1,High-Value Dormant
+TB-21175,1,High-Value Dormant
+TB-21190,3,Lapsed / Low Value
+TB-21250,2,Loss-Making (Discount-Heavy)
+TB-21280,1,High-Value Dormant
+TB-21355,1,High-Value Dormant
+TB-21400,1,High-Value Dormant
+TB-21520,0,Champions
+TB-21595,2,Loss-Making (Discount-Heavy)
+TB-21625,0,Champions
+TC-20980,1,High-Value Dormant
+TC-21145,1,High-Value Dormant
+TC-21295,0,Champions
+TC-21475,2,Loss-Making (Discount-Heavy)
+TC-21535,0,Champions
+TD-20995,0,Champions
+TG-21310,2,Loss-Making (Discount-Heavy)
+TG-21640,1,High-Value Dormant
+TH-21100,2,Loss-Making (Discount-Heavy)
+TH-21115,2,Loss-Making (Discount-Heavy)
+TH-21235,2,Loss-Making (Discount-Heavy)
+TH-21550,1,High-Value Dormant
+TM-21010,1,High-Value Dormant
+TM-21490,1,High-Value Dormant
+TN-21040,2,Loss-Making (Discount-Heavy)
+TP-21130,0,Champions
+TP-21415,2,Loss-Making (Discount-Heavy)
+TP-21565,2,Loss-Making (Discount-Heavy)
+TR-21325,1,High-Value Dormant
+TS-21085,3,Lapsed / Low Value
+TS-21160,2,Loss-Making (Discount-Heavy)
+TS-21205,1,High-Value Dormant
+TS-21340,3,Lapsed / Low Value
+TS-21370,0,Champions
+TS-21430,1,High-Value Dormant
+TS-21505,0,Champions
+TS-21610,2,Loss-Making (Discount-Heavy)
+TS-21655,2,Loss-Making (Discount-Heavy)
+TT-21070,0,Champions
+TT-21220,2,Loss-Making (Discount-Heavy)
+TT-21265,3,Lapsed / Low Value
+TT-21460,0,Champions
+TW-21025,1,High-Value Dormant
+TZ-21580,1,High-Value Dormant
+VB-21745,3,Lapsed / Low Value
+VD-21670,1,High-Value Dormant
+VF-21715,3,Lapsed / Low Value
+VG-21790,1,High-Value Dormant
+VG-21805,3,Lapsed / Low Value
+VM-21685,1,High-Value Dormant
+VM-21835,3,Lapsed / Low Value
+VP-21730,3,Lapsed / Low Value
+VP-21760,0,Champions
+VS-21820,2,Loss-Making (Discount-Heavy)
+VT-21700,2,Loss-Making (Discount-Heavy)
+VW-21775,0,Champions
+WB-21850,0,Champions
+XP-21865,0,Champions
+YC-21895,0,Champions
+YS-21880,0,Champions
+ZC-21910,0,Champions
+ZD-21925,1,High-Value Dormant
