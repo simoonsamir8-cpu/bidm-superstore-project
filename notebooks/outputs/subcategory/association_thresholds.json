@@ -1,0 +1,13 @@
+{
+  "min_support": 0.02,
+  "min_confidence": 0.1,
+  "min_lift": 1.0,
+  "max_len": 3,
+  "n_transactions": 5009,
+  "n_items": 17,
+  "n_frequent_itemsets": 38,
+  "n_rules": 8,
+  "apriori_seconds": 0.0206,
+  "fpgrowth_seconds": 0.0918,
+  "excluded_items": []
+}
