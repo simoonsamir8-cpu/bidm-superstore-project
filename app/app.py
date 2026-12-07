@@ -1,4 +1,5 @@
 import html
+from pathlib import Path
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -19,6 +20,19 @@ except ImportError:
     )
     from app.data_loader import load_optional_table, load_superstore_warehouse
     from app.metrics import build_subcategory_table, compute_kpis
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+PREDICTIONS_DIR = BASE_DIR / "data" / "predictions"
+
+
+@st.cache_data(show_spinner=False)
+def load_prediction_table(filename: str) -> pd.DataFrame | None:
+    """Load Stage 5c churn prediction CSVs from data/predictions/ or fallback paths."""
+    pred_path = PREDICTIONS_DIR / filename
+    if pred_path.exists():
+        return pd.read_csv(pred_path)
+    return load_optional_table(filename)
+
 
 st.set_page_config(
     page_title="Superstore BI & Analytics",
@@ -284,15 +298,28 @@ st.markdown(
         box-shadow: 0 4px 14px rgba(6, 182, 212, 0.25);
     }
 
-    /* Glass Placeholder Cards */
+    /* Glass Callout / Caveat Cards */
     .glass-card {
         background: rgba(30, 41, 59, 0.42);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
         border: 1px solid rgba(148, 163, 184, 0.18);
         border-radius: 16px;
-        padding: 18px 20px;
+        padding: 16px 20px;
         margin-bottom: 14px;
+    }
+    .glass-caveat {
+        background: rgba(245, 158, 11, 0.08);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        border-left: 4px solid #F59E0B;
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin-bottom: 16px;
+        color: #E2E8F0;
+        font-size: 0.88rem;
+        line-height: 1.55;
     }
     .hero-badge {
         display: inline-block;
@@ -316,6 +343,13 @@ CAT_STYLES = {
     "Office Supplies": ("#38BDF8", "rgba(6, 182, 212, 0.16)", "rgba(6, 182, 212, 0.35)"),
 }
 
+RISK_STYLES = {
+    "High": ("#FB7185", "rgba(244, 63, 94, 0.16)", "rgba(244, 63, 94, 0.40)"),
+    "Medium": ("#FBBF24", "rgba(245, 158, 11, 0.16)", "rgba(245, 158, 11, 0.40)"),
+    "Low": ("#34D399", "rgba(16, 185, 129, 0.16)", "rgba(16, 185, 129, 0.40)"),
+    "Not scored": ("#94A3B8", "rgba(148, 163, 184, 0.14)", "rgba(148, 163, 184, 0.32)"),
+}
+
 
 def _category_badge(cat: str) -> str:
     safe_cat = html.escape(str(cat))
@@ -323,6 +357,14 @@ def _category_badge(cat: str) -> str:
         str(cat), ("#CBD5E1", "rgba(148, 163, 184, 0.15)", "rgba(148, 163, 184, 0.3)")
     )
     return f'<span class="cat-pill" style="color:{c_txt}; background:{c_bg}; border:1px solid {c_bd};">{safe_cat}</span>'
+
+
+def _risk_badge(level: str) -> str:
+    safe_lvl = html.escape(str(level))
+    c_txt, c_bg, c_bd = RISK_STYLES.get(
+        str(level), ("#94A3B8", "rgba(148, 163, 184, 0.14)", "rgba(148, 163, 184, 0.32)")
+    )
+    return f'<span class="cat-pill" style="color:{c_txt}; background:{c_bg}; border:1px solid {c_bd};">{safe_lvl}</span>'
 
 
 def _svg_sparkline(values: list) -> str:
@@ -401,6 +443,7 @@ def render_glass_table(
     int_cols = {"Orders", "Quantity", "QuarterNumber", "MonthNumber"}
     plain_int_cols = {"YearNumber"}
     pct_cols = {"Discount", "AvgDiscount"}
+    four_dec_cols = {"churn_probability"}
 
     headers_html = []
     for col in view_df.columns:
@@ -423,6 +466,10 @@ def render_glass_table(
                 cells_html.append('<td style="color:#64748B;">—</td>')
             elif col_str == "Category":
                 cells_html.append(f"<td>{_category_badge(val)}</td>")
+            elif col_str == "risk_level":
+                cells_html.append(f"<td>{_risk_badge(val)}</td>")
+            elif col_str in four_dec_cols:
+                cells_html.append(f'<td class="num" style="font-weight:600;">{float(val):.4f}</td>')
             elif col_str in plain_int_cols:
                 cells_html.append(f'<td style="font-weight:600;">{int(val)}</td>')
             elif col_str in int_cols:
@@ -440,7 +487,7 @@ def render_glass_table(
                 cells_html.append(f'<td class="num" style="color:#94A3B8;">{float(val) * 100:.1f}%</td>')
             elif pd.api.types.is_numeric_dtype(view_df[col]):
                 tot_style = ' style="color:#38BDF8; font-weight:700;"' if col_str == "Total" else ""
-                cells_html.append(f'<td class="num"{tot_style}>{float(val):,.2f}</td>')
+                cells_html.append(f'<td class="num"{tot_style}>{float(val):,.3f}</td>' if abs(float(val)) < 1 else f'<td class="num"{tot_style}>{float(val):,.2f}</td>')
             elif isinstance(val, pd.Timestamp):
                 cells_html.append(f'<td style="color:#CBD5E1;">{val.strftime("%Y-%m-%d")}</td>')
             else:
@@ -546,13 +593,14 @@ c5.metric(
 
 st.write("")
 
-# --- 5 Live Analytical Pill Tabs ---
-tab_overview, tab_olap, tab_segments, tab_basket, tab_raw = st.tabs(
+# --- 6 Complete Analytical Pill Tabs ---
+tab_overview, tab_olap, tab_segments, tab_basket, tab_churn, tab_raw = st.tabs(
     [
         "📊 Overview",
         "🧊 OLAP Explorer",
         "👥 Customer Segments",
         "🛒 Basket Rules",
+        "⚠️ Churn Predictions",
         "📋 Raw Data Drill",
     ]
 )
@@ -663,7 +711,7 @@ with tab_olap:
             )
             render_glass_table(pivoted, include_index=True)
 
-# 3. Customer Segments Tab (Data Mining Integration)
+# 3. Customer Segments Tab (Stage 5a - Clustering)
 with tab_segments:
     st.markdown("#### 👥 Customer Segmentation (RFM & K-Means Clustering)")
     desc_df = load_optional_table("segment_descriptions.csv")
@@ -708,7 +756,7 @@ with tab_segments:
             unsafe_allow_html=True,
         )
 
-# 4. Basket Rules Tab (Data Mining Integration)
+# 4. Basket Rules Tab (Stage 5b - Association Rules)
 with tab_basket:
     st.markdown("#### 🛒 Market Basket Association Rules (Apriori / FP-Growth)")
     rules_df = load_optional_table("rules.csv")
@@ -756,7 +804,132 @@ with tab_basket:
             unsafe_allow_html=True,
         )
 
-# 5. Raw Data Drill Tab
+# 5. Churn Predictions Tab (Stage 5c - Classification & Evaluation)
+with tab_churn:
+    st.markdown("#### ⚠️ Customer Churn Risk & Model Evaluation (Stage 5c)")
+
+    # Honest methodological caveat required by Stage 5c documentation
+    st.markdown(
+        """
+        <div class="glass-caveat">
+            <strong>📊 Methodological Note (90-Day Churn Window • Cutoff: 2017-10-01):</strong><br>
+            Selected model: <strong>Logistic Regression</strong> (5-fold CV ROC-AUC = <code>0.534</code>, Out-of-Fold ROC-AUC = <code>0.513</code>, Test ROC-AUC = <code>0.479</code>, Test Recall = <code>51.7%</code>).
+            Because the median customer purchase gap is ~195 days and only transaction features are available, <strong>the model has weak predictive power</strong> (near random baseline <code>0.50</code>).
+            <code>risk_level</code> reflects <strong>relative quartile ranking</strong> (Top 25% = High, Middle 50% = Medium, Bottom 25% = Low) rather than a strong standalone forecast.
+            Three customers (<code>CD-12280</code>, <code>JR-15700</code>, <code>PH-18790</code>) placed their first order on/after the cutoff and appear as <strong>Not scored</strong> via Left Join.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    churn_df = load_prediction_table("customer_churn_risk.csv")
+    metrics_df = load_prediction_table("model_metrics.csv")
+    thresh_df = load_prediction_table("threshold_table.csv")
+    feat_df = load_prediction_table("feature_importance.csv")
+    seg_risk_df = load_prediction_table("risk_by_segment.csv")
+
+    if churn_df is not None:
+        # Left Join Dim_Customer (all 793 customers) with customer_churn_risk (790 scored)
+        cust_cols = [c for c in ["CustomerID", "CustomerName", "Segment"] if c in df.columns]
+        dim_cust = df[cust_cols].drop_duplicates(subset=["CustomerID"])
+        merged_churn = dim_cust.merge(
+            churn_df, left_on="CustomerID", right_on="customer_id", how="left"
+        )
+        if "customer_id" in merged_churn.columns:
+            merged_churn = merged_churn.drop(columns=["customer_id"])
+        merged_churn["risk_level"] = merged_churn["risk_level"].fillna("Not scored")
+        merged_churn = merged_churn.sort_values(
+            by="churn_probability", ascending=False, na_position="last"
+        )
+
+        scored_count = int(merged_churn["churn_probability"].notna().sum())
+        total_cust = len(merged_churn)
+        high_count = int((merged_churn["risk_level"] == "High").sum())
+
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Scored Customers", f"{scored_count} / {total_cust}", f"{total_cust - scored_count} Not scored")
+        m2.metric("High-Risk Quartile (Top 25%)", f"{high_count}", "Relative Ranking")
+        m3.metric("Selected Model", "Logistic Regression", "5-Fold CV Winner")
+        m4.metric("Out-of-Fold ROC-AUC", "0.513", "Weak Predictive Power")
+
+        st.write("")
+
+        ch_col1, ch_col2 = st.columns(2)
+        with ch_col1:
+            scored_only = merged_churn.dropna(subset=["churn_probability"])
+            fig_hist = px.histogram(
+                scored_only,
+                x="churn_probability",
+                color="risk_level",
+                nbins=25,
+                title="Distribution of Out-of-Fold Churn Probabilities",
+                template="plotly_dark",
+                color_discrete_map={
+                    "High": "#F43F5E",
+                    "Medium": "#F59E0B",
+                    "Low": "#10B981",
+                },
+            )
+            fig_hist.update_layout(
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+                xaxis_title="Predicted Churn Probability",
+                yaxis_title="Number of Customers",
+                legend_title="Risk Level",
+            )
+            st.plotly_chart(fig_hist, use_container_width=True)
+
+        with ch_col2:
+            if feat_df is not None and len(feat_df.columns) >= 2:
+                f_col_name, f_col_val = feat_df.columns[0], feat_df.columns[1]
+                top_feat = feat_df.sort_values(f_col_val, ascending=True).tail(10)
+                fig_feat = px.bar(
+                    top_feat,
+                    x=f_col_val,
+                    y=f_col_name,
+                    orientation="h",
+                    title="Top Feature Weights (Logistic Regression)",
+                    template="plotly_dark",
+                    color_discrete_sequence=["#38BDF8"],
+                )
+                fig_feat.update_layout(
+                    paper_bgcolor="rgba(0,0,0,0)",
+                    plot_bgcolor="rgba(0,0,0,0)",
+                    xaxis_title="Importance Share",
+                    yaxis_title="",
+                )
+                st.plotly_chart(fig_feat, use_container_width=True)
+
+        if metrics_df is not None:
+            st.markdown("##### 🧪 Model Evaluation Comparison (Test Set)")
+            render_glass_table(metrics_df)
+
+        eval_c1, eval_c2 = st.columns(2)
+        with eval_c1:
+            if thresh_df is not None:
+                st.markdown("##### 🎚️ Threshold Precision / Recall Trade-off")
+                render_glass_table(thresh_df)
+        with eval_c2:
+            if seg_risk_df is not None:
+                st.markdown("##### 🗺️ Risk & Actual Churn by Segment & Region")
+                render_glass_table(seg_risk_df)
+
+        st.markdown("##### 🎯 Customer Churn Risk Ranking (Left Join on Dim_Customer — All 793 Customers)")
+        render_glass_table(merged_churn, max_rows=150)
+    else:
+        st.markdown(
+            """
+            <div class="glass-card">
+                <h4 style="margin:0 0 6px 0; color:#34D399;">⏳ Ready for Churn Predictions</h4>
+                <p style="margin:0; color:#CBD5E1;">
+                    Drop <code>customer_churn_risk.csv</code> into <code>data/predictions/</code> to surface customer churn risk rankings and model evaluation metrics here.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+# 6. Raw Data Drill Tab
 with tab_raw:
     st.markdown("#### 📋 Granular Transaction Explorer")
     default_cols = [
